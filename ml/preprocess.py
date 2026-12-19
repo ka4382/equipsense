@@ -50,8 +50,11 @@ def validate_source(frame: pd.DataFrame) -> None:
         if feature == "product_type":
             continue
         series = frame[column]
-        if (not pd.api.types.is_numeric_dtype(series) or pd.api.types.is_bool_dtype(series)
-            or not series.between(*BOUNDS[feature]).all()):
+        if (
+            not pd.api.types.is_numeric_dtype(series)
+            or pd.api.types.is_bool_dtype(series)
+            or not series.between(*BOUNDS[feature]).all()
+        ):
             raise ValueError(f"Invalid numeric values in {column}")
         if feature in {"rpm", "tool_wear"} and (series % 1 != 0).any():
             raise ValueError(f"Expected integer observations in {column}")
@@ -77,8 +80,9 @@ def derive_features(x: pd.DataFrame) -> pd.DataFrame:
     """Continuous relationships, with no failure flags or published cutoffs."""
     if tuple(x.columns) != FEATURES:
         raise ValueError("Unexpected model input schema")
+    # Eliminate binary floating-point noise when subtracting decimal kelvin values.
     return x.assign(
-        thermal_gap_k=x.process_temp - x.air_temp,
+        thermal_gap_k=(x.process_temp - x.air_temp).round(10),
         power_w=x.torque * x.rpm * (2.0 * np.pi / 60.0),
-        wear_torque=x.torque * x.tool_wear,
+        wear_torque=(x.torque * x.tool_wear).round(10),
     )

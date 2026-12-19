@@ -18,8 +18,15 @@ from threadpoolctl import threadpool_limits
 
 from ml.download_data import CSV_SHA256
 from ml.evaluate import (
-    MIN_PRECISION, TIMING_RUNS, WARMUPS, choose_model, operating_point,
-    scores_at, serialize, times_ms,
+    MIN_PRECISION,
+    TIMING_RUNS,
+    WARMUPS,
+    choose_model,
+    operating_point,
+    scores_at,
+    serialize,
+    test_diagnostics,
+    times_ms,
 )
 from ml.predict import Predictor
 from ml.preprocess import SEED, model_data, read_source, split_indices
@@ -69,14 +76,16 @@ def ordered_check(pipeline, x, y):
     cut = int(0.7 * len(x))
     end = int(0.85 * len(x))
     fitted = clone(pipeline).fit(x.iloc[:cut], y.iloc[:cut])
-    cutoff, eligible = operating_point(
-        y.iloc[cut:end], fitted.predict_proba(x.iloc[cut:end])[:, 1]
-    )
+    cutoff, eligible = operating_point(y.iloc[cut:end], fitted.predict_proba(x.iloc[cut:end])[:, 1])
     scores = fitted.predict_proba(x.iloc[end:])[:, 1]
     return {
-        "train": cut, "validation": end - cut, "holdout": len(x) - end,
-        "failures": int(y.iloc[end:].sum()), "threshold": cutoff,
-        "eligible": eligible, **scores_at(y.iloc[end:], scores, cutoff)
+        "train": cut,
+        "validation": end - cut,
+        "holdout": len(x) - end,
+        "failures": int(y.iloc[end:].sum()),
+        "threshold": cutoff,
+        "eligible": eligible,
+        **scores_at(y.iloc[end:], scores, cutoff),
     }
 
 
@@ -112,10 +121,13 @@ def experiment(folder: Path, publish_reports: bool):
     elapsed = perf_counter() - start
 
     # All selection is complete. Freeze the pipeline and cutoff before opening test.
-    print(f"Locked {winner['model']} ({winner['features']}), threshold {winner['threshold']:.8f}", flush=True)
+    print(
+        f"Locked {winner['model']} ({winner['features']}), threshold {winner['threshold']:.8f}",
+        flush=True,
+    )
     metrics = {
         "dataset_size": len(x),
-        "split": {"train":len(train_x), "validation":len(valid_x), "test":len(split.test)},
+        "split": {"train": len(train_x), "validation": len(valid_x), "test": len(split.test)},
         "validation": comparison,
         "selection_seconds": elapsed,
     }
@@ -130,21 +142,39 @@ def experiment(folder: Path, publish_reports: bool):
     scores = np.asarray(predictor.predict(test_x.to_dict("records")))
     metrics["test"] = scores_at(test_y, scores, winner["threshold"])
     metrics["failures"] = {
-        "train": int(train_y.sum()), "validation": int(valid_y.sum()), "test": int(test_y.sum())
+        "train": int(train_y.sum()),
+        "validation": int(valid_y.sum()),
+        "test": int(test_y.sum()),
     }
     observed, mean = calibration_curve(test_y, scores, n_bins=10, strategy="uniform")
-    metrics["calibration"] = {"mean_score":mean.tolist(), "observed_rate":observed.tolist()}
+    bins = np.searchsorted(np.linspace(0, 1, 11)[1:-1], scores)
+    counts = np.bincount(bins)
+    metrics["calibration"] = {
+        "mean_score": mean.tolist(),
+        "observed_rate": observed.tolist(),
+        "counts": counts[counts > 0].tolist(),
+    }
+    metrics["test_diagnostics"] = test_diagnostics(
+        frame.iloc[split.test], scores, winner["threshold"]
+    )
     print(f"Held-out confusion matrix {metrics['test']['confusion_matrix']}", flush=True)
 
     ordered = np.sort(split.train)
     metrics["ordered_diagnostic"] = ordered_check(selected, x.iloc[ordered], y.iloc[ordered])
     importance = permutation_importance(
-        selected, valid_x, valid_y, scoring="average_precision",
-        n_repeats=10, random_state=SEED, n_jobs=1,
+        selected,
+        valid_x,
+        valid_y,
+        scoring="average_precision",
+        n_repeats=10,
+        random_state=SEED,
+        n_jobs=1,
     )
     metrics["importance"] = [
         {"feature": name, "drop_ap": float(drop), "std": float(std)}
-        for name, drop, std in zip(FEATURES, importance.importances_mean, importance.importances_std, strict=True)
+        for name, drop, std in zip(
+            FEATURES, importance.importances_mean, importance.importances_std, strict=True
+        )
     ]
     metrics["latency"] = benchmark(folder, predictor, valid_x)
     write_json(folder / "metrics.json", metrics)
@@ -153,15 +183,22 @@ def experiment(folder: Path, publish_reports: bool):
         "selection": "Validation F2, then average precision, precision and simpler features",
         "minimum_precision": MIN_PRECISION,
         "parameters": selected.named_steps["classifier"].get_params(),
-        "python": platform.python_version(), "sklearn": sklearn.__version__,
-        "numpy": np.__version__, "pandas": pd.__version__, "thread_limit": 2,
+        "python": platform.python_version(),
+        "sklearn": sklearn.__version__,
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+        "thread_limit": 2,
     }
     write_json(folder / "training.json", config)
     if publish_reports:
         from ml.report import publish
+
         publish(REPORTS, frame, metadata, metrics, config, test_y, scores)
-    print(f"Verified reload, saved {metadata['size_bytes']:,} bytes, "
-          f"median inference {metrics['latency']['median_ms']:.2f} ms.", flush=True)
+    print(
+        f"Verified reload, saved {metadata['size_bytes']:,} bytes, "
+        f"median inference {metrics['latency']['median_ms']:.2f} ms.",
+        flush=True,
+    )
     return metrics
 
 
@@ -178,7 +215,9 @@ def run(publish_reports: bool = False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publish-reports", action="store_true", help="Also refresh tracked figures and metrics")
+    parser.add_argument(
+        "--publish-reports", action="store_true", help="Also refresh tracked figures and metrics"
+    )
     args = parser.parse_args()
     print("Validating the official UCI AI4I data...", flush=True)
     run(args.publish_reports)

@@ -21,10 +21,24 @@ def synthetic_fixture():
     for i in range(1, 401):
         kind = "LMH"[i % 3]
         label = int(i % 5 == 0)
-        samples.append([
-            i, f"{kind}{i}", kind, 300 + rng.normal(), 310 + rng.normal(), 1500,
-            20 + 40 * label, i % 200, label, 0, 0, 0, 0, 0,
-        ])
+        samples.append(
+            [
+                i,
+                f"{kind}{i}",
+                kind,
+                300 + rng.normal(),
+                310 + rng.normal(),
+                1500,
+                20 + 40 * label,
+                i % 200,
+                label,
+                0,
+                0,
+                0,
+                0,
+                0,
+            ]
+        )
     return pd.DataFrame(samples, columns=HEADER)
 
 
@@ -43,16 +57,26 @@ def test_pipeline_runs_offline_and_keeps_test_out_of_selection(monkeypatch, tmp_
     monkeypatch.setattr(train, "ARTIFACTS", tmp_path)
     monkeypatch.setattr(train, "read_source", lambda: fixture)
     monkeypatch.setattr(train, "choose_model", inspect_selection)
-    monkeypatch.setattr(evaluate, "candidates", lambda: [
-        (DummyClassifier(strategy="prior"), False),
-        (LogisticRegression(max_iter=100), True),
-    ])
+    monkeypatch.setattr(
+        evaluate,
+        "candidates",
+        lambda: [
+            (DummyClassifier(strategy="prior"), False),
+            (LogisticRegression(max_iter=100), True),
+        ],
+    )
     metrics = train.run()
     assert seen == set(split.train) | set(split.validation)
     assert seen.isdisjoint(set(split.test))
-    assert metrics["split"] == {"train":280,"validation":60,"test":60}
+    assert metrics["split"] == {"train": 280, "validation": 60, "test": 60}
     assert metrics["model"] == "LogisticRegression"
     assert metrics["reload_max_abs_diff"] <= 1e-12
+    assert sum(metrics["calibration"]["counts"]) == len(split.test)
+    assert metrics["test_diagnostics"]["by_mode"]["no_flag"]["failures"] == 12
+    assert np.array_equal(
+        np.sum(list(metrics["test_diagnostics"]["by_type"].values()), axis=0),
+        metrics["test"]["confusion_matrix"],
+    )
     loaded = Predictor(tmp_path)
     test_data = x.iloc[split.test].to_dict("records")
     scores = loaded.predict(test_data)
@@ -70,6 +94,7 @@ def test_pipeline_runs_offline_and_keeps_test_out_of_selection(monkeypatch, tmp_
 
 def test_constant_measurement_is_null_in_quality_report():
     from ml.report import quality
+
     result = quality(synthetic_fixture())
     assert result["pearson_correlations"]["rpm"]["torque"] is None
     assert result["failure_without_flag"] == 80

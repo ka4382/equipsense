@@ -20,8 +20,20 @@ BOUNDS = {
 FEATURES = ("product_type", *BOUNDS)
 UNITS = {"air_temp": "K", "process_temp": "K", "rpm": "rpm", "torque": "Nm", "tool_wear": "min"}
 DERIVED = ("thermal_gap_k", "power_w", "wear_torque")
-COLUMNS = dict(zip(("Type", "Air temperature [K]", "Process temperature [K]",
-                    "Rotational speed [rpm]", "Torque [Nm]", "Tool wear [min]"), FEATURES, strict=True))
+COLUMNS = dict(
+    zip(
+        (
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]",
+        ),
+        FEATURES,
+        strict=True,
+    )
+)
 TARGET = "Machine failure"
 MODES = ("TWF", "HDF", "PWF", "OSF", "RNF")
 HEADER = ("UDI", "Product ID", *COLUMNS, TARGET, *MODES)

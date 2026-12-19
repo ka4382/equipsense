@@ -9,7 +9,9 @@ from pathlib import Path
 from ml.schema import ROOT
 
 ARCHIVE = ROOT.parent / "data" / "raw" / "ai4i.zip"
-SOURCE = "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip"
+SOURCE = (
+    "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip"
+)
 CSV_NAME = "ai4i2020.csv"
 CSV_SHA256 = "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e"
 MAX_SIZE = 2_000_000
@@ -45,7 +47,9 @@ def load_csv(path: Path = ARCHIVE) -> bytes:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
         return csv_bytes
-    raise RuntimeError(f"Download the official ZIP from {SOURCE} to {path}. " + " | ".join(failures))
+    raise RuntimeError(
+        f"Download the official ZIP from {SOURCE} to {path}. " + " | ".join(failures)
+    )
 
 
 if __name__ == "__main__":

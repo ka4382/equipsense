@@ -61,11 +61,20 @@ class Predictor:
             offset = i * (len(UNITS) + 1)
             actual = scores[offset]
             impacts = []
+            outside = []
             for j, (name, unit) in enumerate(UNITS.items(), 1):
                 delta = actual - scores[offset + j]
                 label = name.replace("_", " ").capitalize() if name != "rpm" else "Speed"
-                message = (f"{label} {row[name]:g} {unit}: score {delta:+.4f} "
-                           f"vs {reference[name]:g} {unit} reference")
+                lower, upper = self.metadata["training_ranges"][name]
+                if not lower <= row[name] <= upper:
+                    outside.append(f"{label} {row[name]:g} {unit}")
+                message = (
+                    f"{label} {row[name]:g} {unit}: score {delta:+.4f} "
+                    f"vs {reference[name]:g} {unit} reference"
+                )
                 impacts.append((abs(delta), message))
-            result.append((actual, [text for _, text in sorted(impacts, reverse=True)[:2]]))
+            notes = [text for _, text in sorted(impacts, reverse=True)[:2]]
+            if outside:
+                notes.insert(0, "Outside the training range: " + ", ".join(outside))
+            result.append((actual, notes))
         return result

@@ -26,7 +26,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 from ml.preprocess import SEED, derive_features
-from ml.schema import BOUNDS, DERIVED, TYPES
+from ml.schema import BOUNDS, DERIVED, MODES, TARGET, TYPES
 
 MIN_PRECISION = 0.50
 WARMUPS = 3
@@ -37,15 +37,32 @@ def candidates():
     """The same hyperparameters and split are used for each feature comparison."""
     yield DummyClassifier(strategy="prior"), False
     for engineered in (False, True):
-        yield LogisticRegression(class_weight="balanced", max_iter=500, random_state=SEED), engineered
-        yield RandomForestClassifier(
-            n_estimators=100, min_samples_leaf=2, class_weight="balanced_subsample",
-            random_state=SEED, n_jobs=1
-        ), engineered
-        yield HistGradientBoostingClassifier(
-            max_iter=120, max_leaf_nodes=15, learning_rate=0.08, l2_regularization=1.0,
-            early_stopping=False, class_weight="balanced", random_state=SEED
-        ), engineered
+        yield (
+            LogisticRegression(class_weight="balanced", max_iter=500, random_state=SEED),
+            engineered,
+        )
+        yield (
+            RandomForestClassifier(
+                n_estimators=100,
+                min_samples_leaf=2,
+                class_weight="balanced_subsample",
+                random_state=SEED,
+                n_jobs=1,
+            ),
+            engineered,
+        )
+        yield (
+            HistGradientBoostingClassifier(
+                max_iter=120,
+                max_leaf_nodes=15,
+                learning_rate=0.08,
+                l2_regularization=1.0,
+                early_stopping=False,
+                class_weight="balanced",
+                random_state=SEED,
+            ),
+            engineered,
+        )
 
 
 def pipeline_for(classifier, engineered: bool) -> Pipeline:
@@ -54,10 +71,16 @@ def pipeline_for(classifier, engineered: bool) -> Pipeline:
     steps = []
     if engineered:
         steps.append(("physics", FunctionTransformer(derive_features, validate=False)))
-    encode = ColumnTransformer([
-        ("measurements", transform, numeric),
-        ("type", OneHotEncoder(categories=[list(TYPES)], sparse_output=False), ["product_type"]),
-    ])
+    encode = ColumnTransformer(
+        [
+            ("measurements", transform, numeric),
+            (
+                "type",
+                OneHotEncoder(categories=[list(TYPES)], sparse_output=False),
+                ["product_type"],
+            ),
+        ]
+    )
     return Pipeline([*steps, ("encode", encode), ("classifier", classifier)])
 
 
@@ -67,8 +90,9 @@ def operating_point(y, scores) -> tuple[float, bool]:
     precision = precision[:-1]
     recall = recall[:-1]
     denominator = 4 * precision + recall
-    f2 = np.divide(5 * precision * recall, denominator,
-                   out=np.zeros_like(precision), where=denominator > 0)
+    f2 = np.divide(
+        5 * precision * recall, denominator, out=np.zeros_like(precision), where=denominator > 0
+    )
     eligible = np.flatnonzero(precision >= MIN_PRECISION)
     if not len(eligible):
         # A noncompetitive baseline still gets an interpretable operating point.
@@ -95,6 +119,26 @@ def scores_at(y, scores, threshold: float) -> dict:
     }
 
 
+def test_diagnostics(frame: pd.DataFrame, scores: np.ndarray, threshold: float) -> dict:
+    """Describe errors after model selection. Mode flags are never model inputs."""
+    failures = frame[TARGET].to_numpy() == 1
+    flagged = scores >= threshold
+    modes = {name: frame[name].to_numpy() == 1 for name in MODES}
+    modes["no_flag"] = ~np.logical_or.reduce(list(modes.values()))
+    by_mode = {}
+    for name, mask in modes.items():
+        by_mode[name] = {
+            "failures": int(np.sum(mask & failures)),
+            "detected": int(np.sum(mask & failures & flagged)),
+            "missed": int(np.sum(mask & failures & ~flagged)),
+        }
+    by_type = {}
+    for variant in TYPES:
+        mask = frame["Type"].to_numpy() == variant
+        by_type[variant] = confusion_matrix(failures[mask], flagged[mask], labels=[0, 1]).tolist()
+    return {"by_mode": by_mode, "by_type": by_type}
+
+
 def times_ms(action, count=TIMING_RUNS) -> np.ndarray:
     for _ in range(WARMUPS):
         action()
@@ -112,7 +156,9 @@ def serialize(pipeline: Pipeline) -> bytes:
     return buffer.getvalue()
 
 
-def choose_model(train_x: pd.DataFrame, train_y: pd.Series, valid_x: pd.DataFrame, valid_y: pd.Series):
+def choose_model(
+    train_x: pd.DataFrame, train_y: pd.Series, valid_x: pd.DataFrame, valid_y: pd.Series
+):
     """Return the selected fitted training pipeline, its row and all validation rows."""
     comparison = []
     best = None
@@ -140,8 +186,11 @@ def choose_model(train_x: pd.DataFrame, train_y: pd.Series, valid_x: pd.DataFram
         if eligible and (best_rank is None or rank > best_rank):
             best = (pipeline, row)
             best_rank = rank
-        print(f"{row['model']} ({row['features']}) validation F2 {row['f2']:.4f} "
-              f"| precision {row['precision']:.4f} | recall {row['recall']:.4f}", flush=True)
+        print(
+            f"{row['model']} ({row['features']}) validation F2 {row['f2']:.4f} "
+            f"| precision {row['precision']:.4f} | recall {row['recall']:.4f}",
+            flush=True,
+        )
     if best is None:
         raise RuntimeError("No validation operating point met the minimum precision")
     return *best, comparison

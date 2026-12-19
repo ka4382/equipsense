@@ -31,7 +31,7 @@ def check_row(row: dict) -> None:
     """Reject schema drift, extra labels, NaNs and physically implausible inputs."""
     if not isinstance(row, dict) or row.keys() != set(FEATURES):
         raise ValueError(f"Expected exactly these features: {', '.join(FEATURES)}")
-    if row["product_type"] not in TYPES:
+    if not isinstance(row["product_type"], str) or row["product_type"] not in TYPES:
         raise ValueError("product_type must be L, M or H")
     for name, (low, high) in BOUNDS.items():
         value = row[name]

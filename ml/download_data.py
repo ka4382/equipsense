@@ -2,7 +2,6 @@
 
 import hashlib
 import io
-import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path

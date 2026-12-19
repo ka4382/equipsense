@@ -1,0 +1,142 @@
+<UserControl x:Class="EquipSense.Desktop.Views.EquipmentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:EquipSense.Desktop.Views">
+    <StackPanel>
+        <Border Style="{StaticResource Panel}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Register equipment" Style="{StaticResource Primary}" Command="{Binding AddCommand}"
+                        Visibility="{Binding User.IsAdmin, Converter={StaticResource Visible}}" Margin="8,0,0,0"/>
+                <Button DockPanel.Dock="Right" Content="Search" Style="{StaticResource Action}" Command="{Binding FindCommand}"/>
+                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding Filters}" SelectedItem="{Binding StatusFilter}"
+                          Width="142" Margin="8,0" AutomationProperties.Name="Filter status"/>
+                <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search equipment"
+                         AutomationProperties.Name="Search equipment">
+                    <TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding FindCommand}"/></TextBox.InputBindings>
+                </TextBox>
+            </DockPanel>
+        </Border>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Panel}" Margin="0,0,14,14">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Inventory" Style="{StaticResource Heading}" Margin="0,0,0,11"/>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Action}" Content="Next" CommandParameter="next"
+                                Command="{Binding ChangePageCommand}" IsEnabled="{Binding HasNext}"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Action}" Content="Previous" CommandParameter="back"
+                                Command="{Binding ChangePageCommand}" Margin="8,0" IsEnabled="{Binding HasPrevious}"/>
+                        <TextBlock Text="{Binding Range}" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Grid>
+                        <DataGrid Style="{StaticResource GridTable}" ItemsSource="{Binding Machines}" SelectedItem="{Binding Selected}"
+                                  MinHeight="305" MaxHeight="360" AutomationProperties.Name="Fleet">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="*" MinWidth="80"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="1.55*" MinWidth="125"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="78"/>
+                                <DataGridTextColumn Header="Risk" Binding="{Binding Risk}" ElementStyle="{StaticResource Status}" Width="*" MinWidth="82"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Tag="{Binding Machines.Count}" Style="{StaticResource Empty}" Text="No equipment matches this search."/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Panel}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Text="{Binding Selected.Risk}" Style="{StaticResource Status}" DockPanel.Dock="Right"/>
+                        <TextBlock Text="Equipment details" Style="{StaticResource Heading}"/>
+                    </DockPanel>
+                    <StackPanel IsEnabled="{Binding CanEdit}">
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Equipment ID" Style="{StaticResource Label}"/>
+                                <TextBox Text="{Binding Identifier, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Equipment ID"
+                                         MaxLength="40" IsEnabled="{Binding Creating}"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,0,0">
+                                <TextBlock Text="Name" Style="{StaticResource Label}"/>
+                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Equipment name"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Model" Style="{StaticResource Label}"/>
+                                <TextBox Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Model"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,0,0">
+                                <TextBlock Text="Location" Style="{StaticResource Label}"/>
+                                <TextBox Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Location"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Commissioned" Style="{StaticResource Label}"/>
+                                <DatePicker SelectedDate="{Binding Commissioned}" AutomationProperties.Name="Commissioning date"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,0,0">
+                                <TextBlock Text="Last inspection" Style="{StaticResource Label}"/>
+                                <DatePicker SelectedDate="{Binding Inspected}" AutomationProperties.Name="Last inspection"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="3">
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Type" Style="{StaticResource Label}"/>
+                                <ComboBox ItemsSource="{Binding ProductTypes}" SelectedItem="{Binding ProductType}" AutomationProperties.Name="Product type"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0">
+                                <TextBlock Text="Status" Style="{StaticResource Label}"/>
+                                <ComboBox ItemsSource="{Binding States}" SelectedItem="{Binding Status}" AutomationProperties.Name="Equipment status"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,0,0">
+                                <TextBlock Text="Interval (days)" Style="{StaticResource Label}"/>
+                                <TextBox Text="{Binding Interval, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Maintenance interval in days"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="Notes" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Equipment notes"
+                                 TextWrapping="Wrap" MaxHeight="86" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                    <WrapPanel Visibility="{Binding User.IsAdmin, Converter={StaticResource Visible}}" Margin="0,14,0,0">
+                        <Button Content="Save details" Style="{StaticResource Primary}" Command="{Binding SaveCommand}" IsEnabled="{Binding CanEdit}"/>
+                        <Button Content="Archive" Style="{StaticResource Action}" Command="{Binding ArchiveCommand}" IsEnabled="{Binding CanArchive}" Margin="8,0,0,0"/>
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Selected.NextDue, StringFormat=Next scheduled review   ·   {0:dd MMM yyyy}}"
+                               Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Border Style="{StaticResource Panel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="Sensor and prediction history" Margin="0,0,0,10"/>
+                <Grid>
+                    <DataGrid Style="{StaticResource GridTable}" Height="174" ItemsSource="{Binding Readings}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Recorded (UTC)" Binding="{Binding RecordedAt, StringFormat={}{0:dd MMM HH:mm:ss}}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="*"/>
+                            <DataGridTextColumn Header="Air K" Binding="{Binding AirTemp, StringFormat=F1}" Width=".8*"/>
+                            <DataGridTextColumn Header="Process K" Binding="{Binding ProcessTemp, StringFormat=F1}" Width="*"/>
+                            <DataGridTextColumn Header="rpm" Binding="{Binding Rpm, StringFormat=F0}" Width=".75*"/>
+                            <DataGridTextColumn Header="Nm" Binding="{Binding Torque, StringFormat=F1}" Width=".7*"/>
+                            <DataGridTextColumn Header="Wear min" Binding="{Binding ToolWear}" Width="*"/>
+                            <DataGridTextColumn Header="Score" Binding="{Binding Score, StringFormat=F4}" Width="*"/>
+                            <DataGridTextColumn Header="Risk" Binding="{Binding Risk}" ElementStyle="{StaticResource Status}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Tag="{Binding Readings.Count}" Style="{StaticResource Empty}" Text="No readings for this selection."/>
+                </Grid>
+                <TextBlock Style="{StaticResource Heading}" Text="Maintenance history" Margin="0,16,0,10"/>
+                <Grid>
+                    <DataGrid Style="{StaticResource GridTable}" Height="174" ItemsSource="{Binding Orders}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Order" Binding="{Binding Reference}" Width="*"/>
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+                            <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="2*"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                            <DataGridTextColumn Header="Due" Binding="{Binding DueLabel}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Completed (UTC)" Binding="{Binding CompletedAt, StringFormat={}{0:dd MMM HH:mm}}" Width="1.4*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Tag="{Binding Orders.Count}" Style="{StaticResource Empty}" Text="No work orders for this selection."/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

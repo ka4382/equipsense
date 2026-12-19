@@ -1,0 +1,17 @@
+<UserControl x:Class="EquipSense.Desktop.Views.Filters"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <WrapPanel Margin="0,0,0,5">
+        <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selection}" DisplayMemberPath="Label"
+                  Width="222" AutomationProperties.Name="Filter equipment" Margin="0,0,9,8"/>
+        <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding Status}" Width="122"
+                  AutomationProperties.Name="Filter status" Margin="0,0,9,8"
+                  Visibility="{Binding CanFilterStatus, Converter={StaticResource Visible}}"/>
+        <TextBlock Style="{StaticResource Caption}" Text="From" VerticalAlignment="Center" Margin="3,0,5,8"/>
+        <DatePicker SelectedDate="{Binding FromDate}" AutomationProperties.Name="Start date UTC" Width="142" Margin="0,0,9,8"/>
+        <TextBlock Style="{StaticResource Caption}" Text="To" VerticalAlignment="Center" Margin="3,0,5,8"/>
+        <DatePicker SelectedDate="{Binding ToDate}" AutomationProperties.Name="End date UTC" Width="142" Margin="0,0,9,8"/>
+        <Button Content="Apply" Command="{Binding RefreshCommand}" Style="{StaticResource Primary}" Margin="0,0,7,8"/>
+        <Button Content="Clear" Command="{Binding ResetFiltersCommand}" Style="{StaticResource Action}" Margin="0,0,0,8"/>
+    </WrapPanel>
+</UserControl>

@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/desktop/">
+    <Project Path="desktop/EquipSense.Desktop/EquipSense.Desktop.csproj" />
+    <Project Path="desktop/EquipSense.Tests/EquipSense.Tests.csproj" />
+  </Folder>
+</Solution>

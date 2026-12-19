@@ -6,6 +6,20 @@ EquipSense is an end-to-end industrial equipment health monitoring and predictiv
 
 ---
 
+## Product Screenshots
+
+| Public Landing Page | Operations Dashboard |
+| --- | --- |
+| ![EquipSense homepage](docs/screenshots/home.png) | ![EquipSense dashboard](docs/screenshots/dashboard.png) |
+
+| Reports & Power BI CSV Exports | Native Windows Desktop (C# .NET 10 WPF) |
+| --- | --- |
+| ![EquipSense reports](docs/screenshots/reports.png) | ![EquipSense WPF desktop](docs/screenshots/desktop.png) |
+
+Additional captured views in [`docs/screenshots/`](docs/screenshots/): `login.png`, `equipment-details.png`, `predictions.png`, `maintenance.png`, `analytics.png`, `troubleshooting.png`.
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -124,6 +138,10 @@ Test detection by failure mode: `OSF` 15/15 (0 missed), `HDF` 17/18 (1 missed), 
 
 Charts generated locally in `ml/reports/`: `distributions.png`, `confusion_matrix.png`, `precision_recall.png`, `model_comparison.csv`, `permutation_importance.csv`.
 
+| Test Confusion Matrix | Precision–Recall Curve |
+| --- | --- |
+| ![Confusion matrix](ml/reports/confusion_matrix.png) | ![Precision-recall curve](ml/reports/precision_recall.png) |
+
 ---
 
 ## Performance Benchmarks (Real Trained Model, Loopback API)
@@ -188,7 +206,9 @@ All 7 reports (`/reports` in Web, **Alerts & reports** in Desktop, or `GET /api/
 | Backend API (`pytest backend/tests`)               | **41 passed** (97% stmt coverage on 40 core + 1 real-model test) | Accounts, RBAC, CSRF, concurrent duplicate work orders, preventive scheduling, CSV import/export, direct trained-model parity |
 | Python lint (`ruff check`)                         | **0 issues**                                                     | `backend`, `ml`, `scripts`                                                                                              |
 | Windows desktop (`dotnet build` + `dotnet test`) | **22 passed**                                                    | ApiClient security/serialization, Prediction, Troubleshooting, Reports/Export, Settings, RBAC                                 |
-| Web frontend (`tsc`, `eslint`, `vitest`)       | **0 TS errors, 0 lint warnings, 6 passed**                       | API client, CSRF, validation sanitization, redirect safety                                                                    |
+| Web frontend (`tsc`, `eslint`, `vitest`, `next build`) | **0 TS errors, 0 lint warnings, 6 passed, 30/30 routes built** | API client, CSRF, validation sanitization, redirect safety, production build |
+| Browser E2E (`playwright` on system Edge) | **3 passed (16.3s)** | Public routes, auth & demo isolation, RBAC, troubleshooting run, CSV export download, dark/light toggle, 6 responsive viewports (1920 → 360 px), logout |
+| Cross-client & live WPF desktop | **Verified** | Live REST → Next.js proxy prediction parity (`score` match within `1e-10`), `EquipSense.Desktop.exe` launched cleanly against real FastAPI backend (`PrintWindow` captured) |
 
 ---
 

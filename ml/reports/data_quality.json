@@ -1,0 +1,153 @@
+{
+  "rows": 10000,
+  "columns": 14,
+  "missing": {
+    "UDI": 0,
+    "Product ID": 0,
+    "Type": 0,
+    "Air temperature [K]": 0,
+    "Process temperature [K]": 0,
+    "Rotational speed [rpm]": 0,
+    "Torque [Nm]": 0,
+    "Tool wear [min]": 0,
+    "Machine failure": 0,
+    "TWF": 0,
+    "HDF": 0,
+    "PWF": 0,
+    "OSF": 0,
+    "RNF": 0
+  },
+  "duplicate_rows": 0,
+  "duplicate_measurements": 0,
+  "failures": 339,
+  "non_failures": 9661,
+  "failure_rate": 0.0339,
+  "by_type": {
+    "H": {
+      "rows": 1003,
+      "failures": 21,
+      "failure_rate": 0.020937188434695914
+    },
+    "L": {
+      "rows": 6000,
+      "failures": 235,
+      "failure_rate": 0.03916666666666667
+    },
+    "M": {
+      "rows": 2997,
+      "failures": 83,
+      "failure_rate": 0.02769436102769436
+    }
+  },
+  "mode_counts": {
+    "TWF": 46,
+    "HDF": 115,
+    "PWF": 95,
+    "OSF": 98,
+    "RNF": 19
+  },
+  "failure_without_flag": 9,
+  "flag_without_failure": 18,
+  "numeric_summary": {
+    "air_temp": {
+      "count": 10000.0,
+      "mean": 300.00493,
+      "std": 2.0002586829157516,
+      "min": 295.3,
+      "25%": 298.3,
+      "50%": 300.1,
+      "75%": 301.5,
+      "max": 304.5
+    },
+    "process_temp": {
+      "count": 10000.0,
+      "mean": 310.00555999999995,
+      "std": 1.4837342191657208,
+      "min": 305.7,
+      "25%": 308.8,
+      "50%": 310.1,
+      "75%": 311.1,
+      "max": 313.8
+    },
+    "rpm": {
+      "count": 10000.0,
+      "mean": 1538.7761,
+      "std": 179.2840959134266,
+      "min": 1168.0,
+      "25%": 1423.0,
+      "50%": 1503.0,
+      "75%": 1612.0,
+      "max": 2886.0
+    },
+    "torque": {
+      "count": 10000.0,
+      "mean": 39.986909999999995,
+      "std": 9.968933725121337,
+      "min": 3.8,
+      "25%": 33.2,
+      "50%": 40.1,
+      "75%": 46.8,
+      "max": 76.6
+    },
+    "tool_wear": {
+      "count": 10000.0,
+      "mean": 107.951,
+      "std": 63.65414663663636,
+      "min": 0.0,
+      "25%": 53.0,
+      "50%": 108.0,
+      "75%": 162.0,
+      "max": 253.0
+    }
+  },
+  "pearson_correlations": {
+    "air_temp": {
+      "air_temp": 1.0,
+      "process_temp": 0.8761071581166637,
+      "rpm": 0.022670458795535774,
+      "torque": -0.013777823050932982,
+      "tool_wear": 0.013852827663160141,
+      "Machine failure": 0.08255568978322685
+    },
+    "process_temp": {
+      "air_temp": 0.8761071581166637,
+      "process_temp": 1.0,
+      "rpm": 0.019276713901797683,
+      "torque": -0.01406061311689268,
+      "tool_wear": 0.013487517120005912,
+      "Machine failure": 0.03594597332975212
+    },
+    "rpm": {
+      "air_temp": 0.022670458795535774,
+      "process_temp": 0.019276713901797683,
+      "rpm": 1.0,
+      "torque": -0.8750270862996037,
+      "tool_wear": 0.00022308484018726584,
+      "Machine failure": -0.044187559734375326
+    },
+    "torque": {
+      "air_temp": -0.013777823050932982,
+      "process_temp": -0.01406061311689268,
+      "rpm": -0.8750270862996037,
+      "torque": 1.0,
+      "tool_wear": -0.003092781440768214,
+      "Machine failure": 0.1913207750594941
+    },
+    "tool_wear": {
+      "air_temp": 0.013852827663160141,
+      "process_temp": 0.013487517120005912,
+      "rpm": 0.00022308484018726584,
+      "torque": -0.003092781440768214,
+      "tool_wear": 1.0,
+      "Machine failure": 0.1054482189195948
+    },
+    "Machine failure": {
+      "air_temp": 0.08255568978322685,
+      "process_temp": 0.03594597332975212,
+      "rpm": -0.044187559734375326,
+      "torque": 0.1913207750594941,
+      "tool_wear": 0.1054482189195948,
+      "Machine failure": 1.0
+    }
+  }
+}

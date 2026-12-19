@@ -1,0 +1,65 @@
+{
+  "model": "HistGradientBoostingClassifier",
+  "version": "ai4i-v1-95ec65a97e",
+  "threshold": 0.7434564886787693,
+  "features": [
+    "product_type",
+    "air_temp",
+    "process_temp",
+    "rpm",
+    "torque",
+    "tool_wear"
+  ],
+  "feature_set": "engineered",
+  "engineered_features": [
+    "thermal_gap_k",
+    "power_w",
+    "wear_torque"
+  ],
+  "units": {
+    "air_temp": "K",
+    "process_temp": "K",
+    "rpm": "rpm",
+    "torque": "Nm",
+    "tool_wear": "min"
+  },
+  "product_types": [
+    "L",
+    "M",
+    "H"
+  ],
+  "reference": {
+    "air_temp": 300.1,
+    "process_temp": 310.1,
+    "rpm": 1504.0,
+    "torque": 40.1,
+    "tool_wear": 107.0
+  },
+  "training_ranges": {
+    "air_temp": [
+      295.3,
+      304.5
+    ],
+    "process_temp": [
+      305.7,
+      313.8
+    ],
+    "rpm": [
+      1168.0,
+      2886.0
+    ],
+    "torque": [
+      3.8,
+      76.6
+    ],
+    "tool_wear": [
+      0.0,
+      253.0
+    ]
+  },
+  "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "pipeline_sha256": "95ec65a97ecaa7da3d2aa74bda0e6e2dbc75aeace44fe3da210e7d9dac9cadf7",
+  "size_bytes": 84184,
+  "sklearn": "1.9.1",
+  "score_type": "uncalibrated ranking score"
+}

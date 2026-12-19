@@ -1,0 +1,429 @@
+{
+  "dataset_size": 10000,
+  "split": {
+    "train": 7000,
+    "validation": 1500,
+    "test": 1500
+  },
+  "validation": [
+    {
+      "model": "DummyClassifier",
+      "features": "raw",
+      "threshold": 0.5,
+      "eligible": false,
+      "accuracy": 0.966,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "average_precision": 0.034,
+      "roc_auc": 0.5,
+      "brier": 0.03284402040816326,
+      "confusion_matrix": [
+        [
+          1449,
+          0
+        ],
+        [
+          51,
+          0
+        ]
+      ],
+      "false_positives": 0,
+      "false_negatives": 51,
+      "train_seconds": 0.006619899999350309,
+      "inference_ms": 1.8281500015291385,
+      "size_bytes": 1306
+    },
+    {
+      "model": "LogisticRegression",
+      "features": "raw",
+      "threshold": 0.9147934932651499,
+      "eligible": true,
+      "accuracy": 0.9673333333333334,
+      "precision": 0.5277777777777778,
+      "recall": 0.37254901960784315,
+      "f1": 0.4367816091954023,
+      "f2": 0.3958333333333333,
+      "average_precision": 0.3829018996124119,
+      "roc_auc": 0.8750321384592484,
+      "brier": 0.11744487000770455,
+      "confusion_matrix": [
+        [
+          1432,
+          17
+        ],
+        [
+          32,
+          19
+        ]
+      ],
+      "false_positives": 17,
+      "false_negatives": 32,
+      "train_seconds": 0.02175590000115335,
+      "inference_ms": 2.863749992684461,
+      "size_bytes": 1683
+    },
+    {
+      "model": "RandomForestClassifier",
+      "features": "raw",
+      "threshold": 0.37631075235060707,
+      "eligible": true,
+      "accuracy": 0.98,
+      "precision": 0.6981132075471698,
+      "recall": 0.7254901960784313,
+      "f1": 0.7115384615384616,
+      "f2": 0.7198443579766537,
+      "average_precision": 0.6549125160128065,
+      "roc_auc": 0.9695598045981677,
+      "brier": 0.01721561086754364,
+      "confusion_matrix": [
+        [
+          1433,
+          16
+        ],
+        [
+          14,
+          37
+        ]
+      ],
+      "false_positives": 16,
+      "false_negatives": 14,
+      "train_seconds": 0.4665714000002481,
+      "inference_ms": 6.170899992866907,
+      "size_bytes": 832993
+    },
+    {
+      "model": "HistGradientBoostingClassifier",
+      "features": "raw",
+      "threshold": 0.4923202570239332,
+      "eligible": true,
+      "accuracy": 0.968,
+      "precision": 0.5176470588235295,
+      "recall": 0.8627450980392157,
+      "f1": 0.6470588235294118,
+      "f2": 0.7612456747404844,
+      "average_precision": 0.7532760373114821,
+      "roc_auc": 0.9839916642985698,
+      "brier": 0.02377466540715894,
+      "confusion_matrix": [
+        [
+          1408,
+          41
+        ],
+        [
+          7,
+          44
+        ]
+      ],
+      "false_positives": 41,
+      "false_negatives": 7,
+      "train_seconds": 0.5079852000053506,
+      "inference_ms": 2.6070000021718442,
+      "size_bytes": 82333
+    },
+    {
+      "model": "LogisticRegression",
+      "features": "engineered",
+      "threshold": 0.9698257983736318,
+      "eligible": true,
+      "accuracy": 0.966,
+      "precision": 0.5,
+      "recall": 0.23529411764705882,
+      "f1": 0.32,
+      "f2": 0.2631578947368421,
+      "average_precision": 0.3560912752616173,
+      "roc_auc": 0.9047889687275876,
+      "brier": 0.10166258279980303,
+      "confusion_matrix": [
+        [
+          1437,
+          12
+        ],
+        [
+          39,
+          12
+        ]
+      ],
+      "false_positives": 12,
+      "false_negatives": 39,
+      "train_seconds": 0.022376199995051138,
+      "inference_ms": 2.6769500109367073,
+      "size_bytes": 1979
+    },
+    {
+      "model": "RandomForestClassifier",
+      "features": "engineered",
+      "threshold": 0.4168035616591266,
+      "eligible": true,
+      "accuracy": 0.9926666666666667,
+      "precision": 0.9166666666666666,
+      "recall": 0.8627450980392157,
+      "f1": 0.8888888888888888,
+      "f2": 0.873015873015873,
+      "average_precision": 0.8735150197879061,
+      "roc_auc": 0.9810078620820308,
+      "brier": 0.009555619403662974,
+      "confusion_matrix": [
+        [
+          1445,
+          4
+        ],
+        [
+          7,
+          44
+        ]
+      ],
+      "false_positives": 4,
+      "false_negatives": 7,
+      "train_seconds": 0.6178556999948341,
+      "inference_ms": 7.943550001073163,
+      "size_bytes": 561659
+    },
+    {
+      "model": "HistGradientBoostingClassifier",
+      "features": "engineered",
+      "threshold": 0.7434564886787693,
+      "eligible": true,
+      "accuracy": 0.9906666666666667,
+      "precision": 0.8490566037735849,
+      "recall": 0.8823529411764706,
+      "f1": 0.8653846153846154,
+      "f2": 0.8754863813229572,
+      "average_precision": 0.9169196632375718,
+      "roc_auc": 0.9890526258812703,
+      "brier": 0.012972460917845027,
+      "confusion_matrix": [
+        [
+          1441,
+          8
+        ],
+        [
+          6,
+          45
+        ]
+      ],
+      "false_positives": 8,
+      "false_negatives": 6,
+      "train_seconds": 0.3918815000070026,
+      "inference_ms": 3.448249990469776,
+      "size_bytes": 84184
+    }
+  ],
+  "selection_seconds": 3.1458320999954594,
+  "model": "HistGradientBoostingClassifier",
+  "version": "ai4i-v1-95ec65a97e",
+  "threshold": 0.7434564886787693,
+  "features": [
+    "product_type",
+    "air_temp",
+    "process_temp",
+    "rpm",
+    "torque",
+    "tool_wear"
+  ],
+  "reload_max_abs_diff": 0.0,
+  "test": {
+    "accuracy": 0.9906666666666667,
+    "precision": 0.8775510204081632,
+    "recall": 0.8431372549019608,
+    "f1": 0.86,
+    "f2": 0.849802371541502,
+    "average_precision": 0.9040858030112867,
+    "roc_auc": 0.985155414822934,
+    "brier": 0.012743634522321988,
+    "confusion_matrix": [
+      [
+        1443,
+        6
+      ],
+      [
+        8,
+        43
+      ]
+    ],
+    "false_positives": 6,
+    "false_negatives": 8
+  },
+  "failures": {
+    "train": 237,
+    "validation": 51,
+    "test": 51
+  },
+  "calibration": {
+    "mean_score": [
+      0.006213066640141632,
+      0.14101405223089095,
+      0.24538086968872677,
+      0.34076025389886216,
+      0.44102657767025216,
+      0.5637281305317654,
+      0.6442055862086505,
+      0.7514568681771032,
+      0.8325611854231836,
+      0.9860233613036723
+    ],
+    "observed_rate": [
+      0.002909090909090909,
+      0.03333333333333333,
+      0.0,
+      0.16666666666666666,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.0,
+      0.25,
+      0.9767441860465116
+    ],
+    "counts": [
+      1375,
+      30,
+      13,
+      12,
+      7,
+      5,
+      7,
+      4,
+      4,
+      43
+    ]
+  },
+  "test_diagnostics": {
+    "by_mode": {
+      "TWF": {
+        "failures": 8,
+        "detected": 2,
+        "missed": 6
+      },
+      "HDF": {
+        "failures": 18,
+        "detected": 17,
+        "missed": 1
+      },
+      "PWF": {
+        "failures": 13,
+        "detected": 12,
+        "missed": 1
+      },
+      "OSF": {
+        "failures": 15,
+        "detected": 15,
+        "missed": 0
+      },
+      "RNF": {
+        "failures": 0,
+        "detected": 0,
+        "missed": 0
+      },
+      "no_flag": {
+        "failures": 0,
+        "detected": 0,
+        "missed": 0
+      }
+    },
+    "by_type": {
+      "L": [
+        [
+          854,
+          5
+        ],
+        [
+          4,
+          22
+        ]
+      ],
+      "M": [
+        [
+          452,
+          0
+        ],
+        [
+          3,
+          17
+        ]
+      ],
+      "H": [
+        [
+          137,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    }
+  },
+  "ordered_diagnostic": {
+    "train": 4900,
+    "validation": 1050,
+    "holdout": 1050,
+    "failures": 17,
+    "threshold": 0.6717379898151209,
+    "eligible": true,
+    "accuracy": 0.9933333333333333,
+    "precision": 0.8125,
+    "recall": 0.7647058823529411,
+    "f1": 0.7878787878787878,
+    "f2": 0.7738095238095238,
+    "average_precision": 0.8199055173505918,
+    "roc_auc": 0.9859916861226581,
+    "brier": 0.007506412069237487,
+    "confusion_matrix": [
+      [
+        1030,
+        3
+      ],
+      [
+        4,
+        13
+      ]
+    ],
+    "false_positives": 3,
+    "false_negatives": 4
+  },
+  "importance": [
+    {
+      "feature": "product_type",
+      "drop_ap": 0.0326475141387632,
+      "std": 0.013290605087080715
+    },
+    {
+      "feature": "air_temp",
+      "drop_ap": 0.5077930116002616,
+      "std": 0.02807859031497449
+    },
+    {
+      "feature": "process_temp",
+      "drop_ap": 0.3016021097371918,
+      "std": 0.04165847989112812
+    },
+    {
+      "feature": "rpm",
+      "drop_ap": 0.627204306712032,
+      "std": 0.01732350391886659
+    },
+    {
+      "feature": "torque",
+      "drop_ap": 0.7548121017619901,
+      "std": 0.01722991750529143
+    },
+    {
+      "feature": "tool_wear",
+      "drop_ap": 0.3571021272417783,
+      "std": 0.03163976616250813
+    }
+  ],
+  "latency": {
+    "samples": 100,
+    "warmups": 3,
+    "median_ms": 3.8900499930605292,
+    "p95_ms": 6.162409995886262,
+    "explain_median_ms": 4.048499999043997,
+    "batch_rows": 256,
+    "batch_samples": 20,
+    "batch_rows_per_second": 39813.99399362508,
+    "load_samples": 10,
+    "load_ms": 13.094800007820595
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "HistGradientBoostingClassifier",
+  "version": "ai4i-v1-95ec65a97e",
+  "samples_per_operation": 50,
+  "warmups": 5,
+  "python": "3.11.6",
+  "platform": "Windows",
+  "api_prediction": {
+    "median_ms": 24.824,
+    "p95_ms": 45.057
+  },
+  "api_summary": {
+    "median_ms": 14.676,
+    "p95_ms": 17.182
+  },
+  "api_trends": {
+    "median_ms": 25.313,
+    "p95_ms": 29.455
+  },
+  "api_dashboard_pair": {
+    "median_ms": 34.215,
+    "p95_ms": 47.483
+  },
+  "database_history": {
+    "median_ms": 0.044,
+    "p95_ms": 0.053
+  },
+  "readings": 488
+}

@@ -4,7 +4,7 @@ import os
 import sqlite3
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Generic, TypeVar
 
@@ -38,13 +38,13 @@ class Config:
 
 
 def utc():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def stamp(value=None):
     return (
         (value or utc())
-        .astimezone(timezone.utc)
+        .astimezone(UTC)
         .isoformat(timespec="microseconds")
         .replace("+00:00", "Z")
     )

@@ -1,0 +1,3 @@
+equipment_id,air_temp,process_temp,rpm,torque,tool_wear
+LAT-107,300,310,1500,40,60
+MTR-101,302,310,1300,70,220

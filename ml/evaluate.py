@@ -178,7 +178,7 @@ def choose_model(
             "eligible": eligible,
             **scores_at(valid_y, scores, cutoff),
             "train_seconds": training,
-            "inference_ms": float(np.median(times_ms(lambda: pipeline.predict_proba(one)))),
+            "inference_ms": float(np.median(times_ms(lambda p=pipeline: p.predict_proba(one)))),
             "size_bytes": len(serialize(pipeline)),
         }
         comparison.append(row)
